@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en"
+  ><head
+    ><meta charset="utf-8" /><meta name="author" content="vbqu" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:"
+    /><title>StampDock</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #17232b;
+        --ac: #b6baff;
+        margin: 0;
+        color: var(--ink);
+        font: 16px/1.5 system-ui;
+        background: #f6f6f2;
+      }
+      main {
+        width: min(1100px, 93%);
+        margin: auto;
+      }
+      header,
+      footer,
+      .line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 24px 0;
+      }
+      header {
+        border-bottom: 1px solid #d5dad8;
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+      }
+      b {
+        background: var(--ac);
+        display: inline-block;
+        text-align: center;
+        border-radius: 10px;
+        font: 700 19px/40px monospace;
+        min-width: 40px;
+        margin-right: 10px;
+      }
+      small,
+      footer,
+      p {
+        color: #56636a;
+        font-weight: 400;
+        letter-spacing: normal;
+      }
+      small,
+      footer {
+        font-size: 14px;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 58px);
+        letter-spacing: -0.055em;
+        line-height: 1.04;
+        margin: 40px 0 12px;
+      }
+      p {
+        margin: 0 0 28px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      article {
+        min-width: 0;
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        border: 1px solid #dfe1dd;
+      }
+      article:last-child {
+        background: var(--ink);
+        color: white;
+      }
+      article:last-child small {
+        color: #c6d1d6;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.4px;
+        margin: 0 0 16px;
+      }
+      .line {
+        justify-content: space-between;
+        margin: 12px 0;
+      }
+      input,
+      select,
+      button,
+      textarea {
+        color: inherit;
+        background: transparent;
+        font: inherit;
+        border: 1px solid #bcc6c9;
+        padding: 10px 12px;
+        max-width: 100%;
+        border-radius: 8px;
+        min-width: 0;
+      }
+      button {
+        cursor: pointer;
+        background: var(--ac);
+        color: #152329;
+        font-size: 14px;
+        font-weight: 650;
+        border-color: transparent;
+      }
+      button:hover {
+        filter: brightness(0.93);
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      textarea {
+        width: 100%;
+        height: 280px;
+        resize: vertical;
+        display: block;
+        white-space: pre;
+        tab-size: 3;
+      }
+      textarea,
+      code {
+        font:
+          14px/1.65 ui-monospace,
+          monospace;
+      }
+      textarea[readonly] {
+        background: #0d1920;
+        border-color: #37454f;
+        color: var(--ac);
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 12px 0;
+        font-size: 14px;
+      }
+      label input:not([type="checkbox"]),
+      select {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        font-weight: 400;
+      }
+      .big {
+        font-size: clamp(30px, 4vw, 47px);
+        font-weight: 750;
+        letter-spacing: -0.05em;
+        color: var(--ac);
+      }
+      #status {
+        color: #96341b;
+        overflow-wrap: anywhere;
+      }
+      #status:not(:empty) {
+        padding: 12px 0;
+      }
+      canvas {
+        width: 100%;
+        max-height: 300px;
+        object-fit: contain;
+      }
+      @media (max-width: 780px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding: 16px;
+        }
+        header {
+          font-size: 18px;
+        }
+        h1 {
+          margin-top: 28px;
+        }
+        textarea {
+          height: 210px;
+        }
+      }
+    </style></head
+  >
+  <body
+    ><main
+      ><header
+        ><span><b>@</b>StampDock</span
+        ><small>● &nbsp; Offline workspace</small></header
+      >
+      <h1>One event, every time zone.</h1
+      ><p
+        >Write a Discord announcement with timestamps that adapt to each
+        reader’s clock.</p
+      >
+      <div class="grid"
+        ><article
+          ><h2>Event details</h2
+          ><label
+            >Event name<input
+              id="name"
+              value="Season opening"
+              maxlength="160" /></label
+          ><label
+            >Start time<input id="when" type="datetime-local" required /></label
+          ><select id="zone" aria-label="Time zone"
+            ><option>Local</option
+            ><option>UTC</option></select
+          ><label
+            >Duration in minutes<input
+              type="number"
+              id="duration"
+              value="90"
+              min="1"
+              max="10080"
+              required /></label
+          ><small>Check the time in each city before sharing.</small></article
+        >
+        <article
+          ><h2>Discord message</h2
+          ><textarea
+            id="out"
+            readonly
+            aria-label="Output"
+            spellcheck="false"
+          ></textarea
+          ><div class="line"
+            ><button id="copy">Copy</button
+            ><button id="save">Download .txt</button></div
+          ><div id="cities"></div></article></div
+      ><div role="status" id="status"></div>
+      <footer
+        ><span>StampDock &nbsp; / &nbsp; by vbqu</span
+        ><span>Local processing · MIT license</span></footer
+      ></main
+    >
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      function notice(message = "") {
+        $("status").textContent = message;
+      }
+      function download(blob, name) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      }
+      if ($("out")) {
+        $("copy").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText($("out").value);
+            notice("Copied.");
+          } catch {
+            $("out").select();
+            notice("Press Ctrl+C or Command+C to copy.");
+          }
+        };
+        $("save").onclick = () =>
+          download(
+            new Blob([$("out").value], { type: "text/plain;charset=utf-8" }),
+            "announcement.txt",
+          );
+      }
+      function output(value) {
+        $("out").value = value;
+        $("save").disabled = $("copy").disabled = !value;
+      }
+      $("out").style.height = "128px";
+      $("zone").options[0].text =
+        "Local · " + Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(19, 0, 0, 0);
+      function localISO(date) {
+        return new Date(+date - date.getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 16);
+      }
+      $("when").value = localISO(tomorrow);
+      function run() {
+        notice();
+        $("cities").replaceChildren();
+        const value = $("when").value,
+          utc = $("zone").selectedIndex === 1;
+        const date = new Date(value + (utc ? "Z" : ""));
+        if (
+          !value ||
+          !Number.isFinite(+date) ||
+          date.getUTCFullYear() < 1970 ||
+          (!utc && localISO(date) !== value) ||
+          !$("duration").checkValidity()
+        ) {
+          output("");
+          notice(
+            "Choose an existing time after 1969 and a duration of 1–10,080 whole minutes.",
+          );
+          return;
+        }
+        const start = Math.floor(+date / 1000),
+          finish = start + 60 * Number($("duration").value);
+        output(
+          "**" +
+            ($("name").value.trim() || "Event") +
+            "**\n<t:" +
+            start +
+            ":F> → <t:" +
+            finish +
+            ":f>\nStarts <t:" +
+            start +
+            ":R>",
+        );
+        for (const zone of [
+          "Europe/Prague",
+          "Europe/London",
+          "America/New_York",
+          "Asia/Tokyo",
+        ]) {
+          const line = document.createElement("div"),
+            time = document.createElement("code");
+          line.className = "line";
+          line.textContent = zone.split("/")[1].replace("_", " ");
+          time.textContent = date.toLocaleString("en-GB", {
+            timeZone: zone,
+            day: "numeric",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+          });
+          line.append(time);
+          $("cities").append(line);
+        }
+      }
+      document
+        .querySelectorAll("input,select")
+        .forEach((el) => (el.oninput = run));
+      run();
+    </script></body
+  ></html
+>
