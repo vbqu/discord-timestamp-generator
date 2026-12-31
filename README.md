@@ -1,8 +1,8 @@
-# StampDock
+# Discord Timestamp Generator · StampDock
 
 **One event, every time zone.** Write a Discord announcement with timestamps that adapt to each reader’s clock.
 
-[Download ZIP](https://github.com/vbqu/StampDock/archive/refs/heads/main.zip) · [MIT](LICENSE) · Built by [vbqu](https://github.com/vbqu)
+[Download ZIP](https://github.com/vbqu/discord-timestamp-generator/archive/refs/heads/main.zip) · [MIT](LICENSE) · Built by [vbqu](https://github.com/vbqu)
 
 ![StampDock in a Chromium browser](preview.png)
 
